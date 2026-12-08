@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ApplicationStatus {
+  RECEIVED
+  SCREENING
+  INTERVIEW
+  OFFER
+  REJECTED
+}
+
+model Application {
+  id                String            @id
+  fullName          String
+  email             String
+  phone             String
+  location          String
+  resumeFileName    String?
+  currentRole       String
+  yearsOfExperience String
+  expectedCtcLpa    String
+  noticePeriod      String
+  githubUrl         String            @default("")
+  linkedinUrl       String            @default("")
+  portfolioUrl      String            @default("")
+  skills            String[]
+  workMode          String
+  willingToRelocate Boolean           @default(true)
+  coverNote         String
+  consent           Boolean           @default(true)
+  status            ApplicationStatus @default(SCREENING)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([email])
+  @@index([status])
+}
